@@ -37,6 +37,16 @@
   #topbar { display:flex; align-items:center; gap:12px; padding:14px 24px;
             background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
   #topbar h1 { font-size:16px; margin:0; font-weight:600; flex:1; }
+  .sponsor { position:relative; overflow:hidden; min-height:34px; display:flex; align-items:center;
+             background:#edf6f1; border-bottom:1px solid #d8e9de; color:#285b3d; }
+  .sponsor-track { display:flex; width:max-content; animation:sponsor-scroll 24s linear infinite; }
+  .sponsor:hover .sponsor-track, .sponsor:focus-within .sponsor-track { animation-play-state:paused; }
+  .sponsor-link { display:block; flex:none; padding:8px 28px; color:inherit; text-decoration:none;
+                  font-size:12px; white-space:nowrap; }
+  .sponsor-link strong { color:#126b36; font-weight:600; }
+  .sponsor-link:hover strong { text-decoration:underline; }
+  @keyframes sponsor-scroll { to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce) { .sponsor-track { animation:none; } }
   .pill { display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:99px;
           background:#eef1f4; color:var(--muted); font-size:13px; }
   .pill .dot { width:8px; height:8px; border-radius:50%; background:#b6bcc6; }
@@ -180,6 +190,16 @@
     <span class="pill" id="runPill"><span class="dot"></span><span id="runText">未运行</span></span>
     <button id="btnStart" onclick="startTunnels()" title="总开关:把所有已启用的应用发布到公网">▶ 启动连接器</button>
     <button id="btnStop" class="ghost" onclick="stopTunnels()" style="display:none" title="总开关:停止后全部应用离线">■ 停止连接器</button>
+  </div>
+  <div class="sponsor" aria-label="赞助信息">
+    <div class="sponsor-track">
+      <a class="sponsor-link" href="https://www.restartx.top/" target="_blank" rel="noopener noreferrer">
+        网站小程序开发、软件定制请找 <strong>码上有料</strong>　·　点击访问官网 https://www.restartx.top/
+      </a>
+      <a class="sponsor-link" href="https://www.restartx.top/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+        网站小程序开发、软件定制请找 <strong>码上有料</strong>　·　点击访问官网 https://www.restartx.top/
+      </a>
+    </div>
   </div>
 
   <main class="body">
